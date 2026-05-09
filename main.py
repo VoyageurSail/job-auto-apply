@@ -3,11 +3,11 @@
 多平台自动投递系统
 
 Usage:
-    python main.py                   # 调度器模式
+    python main.py                   # 命令行模式（跑全部平台）
     python main.py --51job           # 前程无忧
     python main.py --zhaopin         # 智联招聘
     python main.py --liepin          # 猎聘
-    python main.py --all             # 全部平台
+    python main.py --gui             # 启动桌面界面
     python main.py --report          # 导出今日报告
 """
 
@@ -50,6 +50,7 @@ def run(platforms, config):
 def main():
     parser = argparse.ArgumentParser(description="多平台自动投递系统")
     parser.add_argument("--report", action="store_true", help="导出今日报告")
+    parser.add_argument("--gui", action="store_true", help="启动桌面界面")
 
     for pname in PLATFORM_MAP:
         parser.add_argument(f"--{pname}", action="store_true",
@@ -57,6 +58,12 @@ def main():
     parser.add_argument("--all", action="store_true", help="全部配置的平台")
 
     args = parser.parse_args()
+
+    if args.gui:
+        from src.gui import start
+        start()
+        return 0
+
     config = setup()
 
     if args.report:
