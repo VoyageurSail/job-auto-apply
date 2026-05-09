@@ -1,0 +1,18 @@
+[project]
+name = "boss-auto-apply"
+version = "1.0.0"
+description = "Boss直聘自动化简历投递系统"
+requires-python = ">=3.10"
+dependencies = [
+    "playwright>=1.48.0,<2.0.0",
+    "sqlalchemy>=2.0.0,<3.0.0",
+    "apscheduler>=3.10.0,<4.0.0",
+    "pandas>=2.1.0,<3.0.0",
+    "pyyaml>=6.0,<7.0",
+    "loguru>=0.7.0,<1.0.0",
+    "openpyxl>=3.1.0,<4.0.0",
+    "requests>=2.31.0,<3.0.0",
+]
+
+[dependency-groups]
+dev = []

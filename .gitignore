@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+data/edge_profile/
+data/browser_data*/
+data/applications.db
+data/my_resume.pdf
+logs/
+reports/*.xlsx

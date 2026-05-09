@@ -1,0 +1,38 @@
+# 多平台自动投递系统配置
+
+# 启用的招聘平台
+platforms:
+  - "51job"          # 前程无忧
+  - "zhaopin"        # 智联招聘
+  - "liepin"         # 猎聘
+  - "boss"           # Boss直聘（实验性，可能触发安全验证）
+
+search:
+  keywords:
+    - "Python开发"
+    - "后端开发"
+    - "Golang"
+  cities:
+    - "北京"
+    - "上海"
+    - "杭州"
+  salary_min: 1000
+
+limits:
+  daily_apply_max: 200
+  apply_per_hour: 50
+  min_delay: 30
+  max_delay: 90
+
+notification:
+  email:
+    enabled: false
+    smtp_host: ""
+    smtp_port: 465
+    smtp_user: ""
+    smtp_pass: ""
+    from_addr: ""
+    to_addr: ""
+  wechat_webhook:
+    enabled: false
+    url: ""
